@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jubilee | Digital Marketing & Creative Services — Cleveland, OH</title>
+  <meta name="description" content="Jubilee is a Cleveland-based digital marketing and creative studio. Strategic marketing, social media management, video production, and website development for businesses ready to grow." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #222222;
+      --bg-elev: #1A1A1A;
+      --text: #FFFFFF;
+      --text-muted: rgba(255, 255, 255, 0.50);
+      --text-soft: rgba(255, 255, 255, 0.78);
+      --accent: #EFFF00;
+      --accent-soft: #FFFFFF;
+      --border: rgba(255, 255, 255, 0.10);
+      --border-strong: rgba(255, 255, 255, 0.20);
+
+      --font-display: 'Instrument Serif', 'Times New Roman', serif;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --pad-x: clamp(20px, 4vw, 56px);
+      --section-y: clamp(80px, 11vw, 160px);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 17px;
+      line-height: 1.55;
+      font-weight: 400;
+      overflow-x: hidden;
+      letter-spacing: -0.005em;
+    }
+
+    /* Subtle grain texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.7 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding-left: var(--pad-x);
+      padding-right: var(--pad-x);
+    }
+
+    /* ========== NAV ========== */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(34, 34, 34, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px var(--pad-x);
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      display: flex;
+      align-items: baseline;
+      gap: 2px;
+      font-family: var(--font-display);
+      font-size: 28px;
+      letter-spacing: -0.01em;
+    }
+    .logo .dot { color: var(--accent); font-style: italic; }
+
+    .nav-links {
+      display: flex;
+      gap: 38px;
+      list-style: none;
+      font-size: 15px;
+      font-weight: 400;
+    }
+    .nav-links a {
+      color: var(--text-soft);
+      transition: color 0.25s ease;
+      position: relative;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: -6px;
+      height: 1px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    .nav-cta {
+      font-size: 14px;
+      padding: 10px 18px;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-cta:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .nav-cta .arrow { transition: transform 0.25s ease; }
+    .nav-cta:hover .arrow { transform: translateX(3px); }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      padding: clamp(60px, 9vw, 120px) 0 clamp(80px, 11vw, 140px);
+      position: relative;
+    }
+
+    .hero-manifesto {
+      max-width: 920px;
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3.4vw, 44px);
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      margin-bottom: 56px;
+      animation: fadeUp 0.9s ease both;
+    }
+    .hero-manifesto .em {
+      font-style: italic;
+      color: var(--accent-soft);
+    }
+    .hero-manifesto .welcome {
+      display: block;
+      margin-top: 20px;
+      color: var(--text-muted);
+      font-size: 0.55em;
+      font-family: var(--font-sans);
+      font-style: normal;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 26px;
+      background: var(--accent);
+      color: var(--bg);
+      border-radius: 999px;
+      font-weight: 500;
+      font-size: 15px;
+      transition: all 0.25s ease;
+      animation: fadeUp 0.9s 0.15s ease both;
+    }
+    .hero-cta:hover {
+      background: var(--accent-soft);
+      transform: translateY(-2px);
+    }
+    .hero-cta .arrow { transition: transform 0.25s ease; }
+    .hero-cta:hover .arrow { transform: translateX(4px); }
+
+    /* Big editorial headline section */
+    .editorial {
+      padding: var(--section-y) 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 36px;
+    }
+    .section-num {
+      font-family: var(--font-display);
+      font-style: italic;
+      color: var(--accent);
+      font-size: 18px;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .editorial-headline {
+      font-family: var(--font-display);
+      font-size: clamp(44px, 8vw, 112px);
+      line-height: 0.98;
+      letter-spacing: -0.025em;
+      max-width: 1200px;
+      font-weight: 400;
+    }
+    .editorial-headline .it { font-style: italic; color: var(--accent-soft); }
+    .editorial-headline .accent { color: var(--accent); font-style: italic; }
+
+    .editorial-sub {
+      margin-top: 48px;
+      max-width: 640px;
+      font-size: clamp(16px, 1.4vw, 19px);
+      color: var(--text-soft);
+      line-height: 1.6;
+    }
+
+    .editorial-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 32px;
+      font-size: 15px;
+      color: var(--text);
+      border-bottom: 1px solid var(--border-strong);
+      padding-bottom: 4px;
+      transition: all 0.25s ease;
+    }
+    .editorial-cta:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .editorial-cta .arrow { transition: transform 0.25s ease; }
+    .editorial-cta:hover .arrow { transform: translateX(4px); }
+
+    /* ========== WHY (01) ========== */
+    .why {
+      padding: var(--section-y) 0;
+      border-top: 1px solid var(--border);
+    }
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: clamp(32px, 6vw, 96px);
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .why-grid { grid-template-columns: 1fr; gap: 32px; }
+    }
+    .why-headline {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.6vw, 48px);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    .why-headline .it { font-style: italic; color: var(--accent-soft); }
+    .why-body {
+      font-size: clamp(16px, 1.3vw, 18px);
+      color: var(--text-soft);
+      line-height: 1.65;
+      max-width: 540px;
+    }
+    .why-body p + p { margin-top: 18px; }
+
+    .confusion-clarity {
+      margin-top: 64px;
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      font-family: var(--font-display);
+      font-size: clamp(22px, 2.4vw, 32px);
+      color: var(--text-muted);
+    }
+    .confusion-clarity .arrow-long {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, var(--text-muted), var(--accent));
+      position: relative;
+    }
+    .confusion-clarity .arrow-long::after {
+      content: '→';
+      position: absolute;
+      right: -2px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--accent);
+      font-size: 18px;
+    }
+    .confusion-clarity .clarity {
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    /* ========== SERVICES (02) ========== */
+    .services {
+      padding: var(--section-y) 0;
+      border-top: 1px solid var(--border);
+    }
+    .services-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin-bottom: 64px;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .services-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4.5vw, 56px);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      font-weight: 400;
+    }
+    .services-list {
+      list-style: none;
+      border-top: 1px solid var(--border);
+    }
+    .service-item {
+      border-bottom: 1px solid var(--border);
+      padding: 32px 0;
+      display: grid;
+      grid-template-columns: 80px 1fr auto auto;
+      gap: 32px;
+      align-items: center;
+      transition: padding 0.4s ease, background 0.4s ease;
+      cursor: pointer;
+    }
+    .service-item:hover {
+      padding-left: 16px;
+      padding-right: 16px;
+      background: linear-gradient(to right, transparent, rgba(239, 255, 0, 0.06), transparent);
+    }
+    .service-num {
+      font-family: var(--font-display);
+      font-style: italic;
+      color: var(--accent);
+      font-size: 22px;
+    }
+    .service-name {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3.2vw, 44px);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      font-weight: 400;
+    }
+    .service-tag {
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .service-arrow {
+      color: var(--text-muted);
+      font-size: 22px;
+      transition: all 0.3s ease;
+    }
+    .service-item:hover .service-arrow {
+      color: var(--accent);
+      transform: translateX(6px) rotate(-45deg);
+    }
+    @media (max-width: 720px) {
+      .service-item {
+        grid-template-columns: 50px 1fr auto;
+      }
+      .service-tag { display: none; }
+    }
+
+    /* ========== WHY CHOOSE US (03) ========== */
+    .pillars {
+      padding: var(--section-y) 0;
+      border-top: 1px solid var(--border);
+    }
+    .pillars-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4.5vw, 60px);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      max-width: 880px;
+      margin-bottom: 64px;
+      font-weight: 400;
+    }
+    .pillars-head h2 .it { font-style: italic; color: var(--accent-soft); }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+    @media (max-width: 768px) {
+      .pillars-grid { grid-template-columns: 1fr; }
+    }
+    .pillar {
+      background: var(--bg);
+      padding: 48px 40px;
+      transition: background 0.3s ease;
+      position: relative;
+    }
+    .pillar:hover { background: var(--bg-elev); }
+    .pillar-num {
+      font-family: var(--font-display);
+      font-style: italic;
+      color: var(--accent);
+      font-size: 20px;
+      margin-bottom: 24px;
+      display: block;
+    }
+    .pillar-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(239, 255, 0, 0.10);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 28px;
+      color: var(--accent);
+    }
+    .pillar h3 {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 2.4vw, 30px);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+      font-weight: 400;
+    }
+    .pillar p {
+      color: var(--text-soft);
+      font-size: 15.5px;
+      line-height: 1.65;
+    }
+
+    /* ========== TEAM (05) ========== */
+    .team {
+      padding: var(--section-y) 0;
+      border-top: 1px solid var(--border);
+    }
+    .team-headline {
+      font-family: var(--font-display);
+      font-size: clamp(40px, 6vw, 80px);
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      margin: 36px 0 80px;
+      max-width: 1000px;
+      font-weight: 400;
+    }
+    .team-headline .it { font-style: italic; color: var(--accent-soft); }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(36px, 5vw, 72px);
+    }
+    @media (max-width: 800px) {
+      .team-grid { grid-template-columns: 1fr; gap: 72px; }
+    }
+
+    .team-member {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .team-photo {
+      aspect-ratio: 4 / 5;
+      background: var(--accent);
+      border-radius: 2px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 32px;
+      transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .team-member:hover .team-photo {
+      transform: translateY(-6px);
+    }
+    .team-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .team-initials {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(96px, 14vw, 200px);
+      color: var(--bg);
+      letter-spacing: -0.04em;
+      line-height: 1;
+      user-select: none;
+    }
+    /* Subtle corner mark on photo */
+    .team-photo::after {
+      content: '';
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      width: 10px;
+      height: 10px;
+      border-top: 1px solid var(--bg);
+      border-left: 1px solid var(--bg);
+      opacity: 0.4;
+    }
+
+    .team-role {
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .team-name {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4vw, 56px);
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+      font-weight: 400;
+    }
+    .team-bio {
+      color: var(--text-soft);
+      font-size: clamp(15px, 1.15vw, 17px);
+      line-height: 1.7;
+      max-width: 460px;
+    }
+    .team-bio + .team-bio {
+      margin-top: 14px;
+    }
+
+    /* ========== MISSION (04) ========== */
+    .mission {
+      padding: var(--section-y) 0;
+      border-top: 1px solid var(--border);
+    }
+    .mission-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: clamp(32px, 6vw, 96px);
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .mission-grid { grid-template-columns: 1fr; }
+    }
+    .mission-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .verse {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(28px, 3.8vw, 46px);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      margin-bottom: 36px;
+    }
+    .verse-cite {
+      display: block;
+      margin-top: 20px;
+      font-size: 14px;
+      color: var(--accent);
+      font-family: var(--font-sans);
+      font-style: normal;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .mission-body p {
+      color: var(--text-soft);
+      font-size: clamp(16px, 1.3vw, 18px);
+      line-height: 1.7;
+    }
+    .mission-body p + p { margin-top: 20px; }
+
+    /* ========== CONTACT ========== */
+    .contact {
+      padding: var(--section-y) 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    .contact-eyebrow {
+      font-size: 13px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+    }
+    .contact-headline {
+      font-family: var(--font-display);
+      font-size: clamp(40px, 7vw, 96px);
+      line-height: 1;
+      letter-spacing: -0.025em;
+      max-width: 1100px;
+      margin: 0 auto 48px;
+      font-weight: 400;
+    }
+    .contact-headline .it { font-style: italic; color: var(--accent-soft); }
+    .contact-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 32px;
+      background: var(--accent);
+      color: var(--bg);
+      border-radius: 999px;
+      font-weight: 500;
+      font-size: 16px;
+      transition: all 0.25s ease;
+    }
+    .contact-cta:hover {
+      background: var(--accent-soft);
+      transform: translateY(-2px);
+    }
+    .contact-cta .arrow { transition: transform 0.25s ease; }
+    .contact-cta:hover .arrow { transform: translateX(4px); }
+
+    .contact-meta {
+      margin-top: 64px;
+      display: flex;
+      gap: 48px;
+      justify-content: center;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .contact-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: center;
+    }
+    .contact-meta-item .label {
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .contact-meta-item .value {
+      color: var(--text);
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-style: italic;
+    }
+    .contact-meta-item .value.mono {
+      font-family: var(--font-sans);
+      font-style: normal;
+      font-variant-numeric: tabular-nums;
+      font-size: 18px;
+      letter-spacing: 0.04em;
+    }
+
+    /* ========== FOOTER ========== */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: clamp(48px, 6vw, 80px) 0 32px;
+      background: var(--bg-elev);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 80px;
+    }
+    @media (max-width: 768px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    }
+    .footer-brand .logo { font-size: 36px; margin-bottom: 24px; }
+    .footer-tagline {
+      color: var(--text-muted);
+      font-size: 14.5px;
+      max-width: 280px;
+      line-height: 1.6;
+    }
+    .footer-col h4 {
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .footer-col a {
+      color: var(--text-soft);
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.2s ease;
+    }
+    .footer-col a:hover { color: var(--accent); }
+    .footer-col a .arrow {
+      opacity: 0;
+      transform: translateX(-6px);
+      transition: all 0.25s ease;
+    }
+    .footer-col a:hover .arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .footer-bottom {
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .footer-bottom .links {
+      display: flex;
+      gap: 24px;
+    }
+
+    /* ========== ANIMATIONS ========== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Reveal on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+                  transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* selection */
+    ::selection { background: var(--accent); color: var(--bg); }
+
+    /* scrollbar */
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.10); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.20); }
+  </style>
+</head>
+<body>
+
+  <!-- ====== NAV ====== -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#" class="logo">Jubilee<span class="dot">.</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="nav-cta">
+        Start a project
+        <span class="arrow">→</span>
+      </a>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- ====== HERO ====== -->
+    <section class="hero">
+      <p class="hero-manifesto">
+        In a noisy world, the businesses that grow are the ones with a clear voice and the courage to use it. The ones that look like they mean what they say. The ones that show up <span class="em">consistently</span>, <span class="em">creatively</span>, and with <span class="em">conviction.</span>
+        <span class="welcome">— Welcome to Jubilee</span>
+      </p>
+      <a href="#contact" class="hero-cta">
+        <span class="arrow">→</span>
+        Start your project
+      </a>
+    </section>
+
+    <!-- ====== EDITORIAL HEADLINE ====== -->
+    <section class="editorial" id="about">
+      <div class="section-tag">
+        <span class="section-num">(01)</span>
+        Welcome
+      </div>
+      <h1 class="editorial-headline">
+        Working with Cleveland businesses <span class="it">and beyond</span> — to create, grow, and <span class="accent">stand out</span>.
+      </h1>
+      <p class="editorial-sub">
+        We're Jubilee, a digital marketing and creative studio founded on faith, joy, and the belief that the best work comes from people who genuinely care. We help business owners turn what they do into something the right people can't ignore.
+      </p>
+      <a href="#contact" class="editorial-cta">
+        Start your brand journey
+        <span class="arrow">→</span>
+      </a>
+    </section>
+
+    <!-- ====== WHY (01) ====== -->
+    <section class="why reveal">
+      <div class="section-tag">
+        <span class="section-num">(02)</span>
+        Why work with us
+      </div>
+      <div class="why-grid">
+        <h2 class="why-headline">
+          The businesses that grow today are the ones with a <span class="it">clear voice.</span> We help you find yours — and put it to work everywhere it matters.
+        </h2>
+        <div class="why-body">
+          <p>The barrier to starting a business has never been lower, which means the barrier to being remembered has never been higher. Showing up isn't enough anymore. You have to look like you mean it, sound like you mean it, and keep showing up like you mean it.</p>
+          <p>That's the work. We do it with you, not at you — combining strategy, content, and creative production under one roof so your brand actually moves the needle.</p>
+          <div class="confusion-clarity">
+            <span>Confusion</span>
+            <span class="arrow-long"></span>
+            <span class="clarity">Clarity</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== SERVICES (02) ====== -->
+    <section class="services reveal" id="services">
+      <div class="services-head">
+        <div>
+          <div class="section-tag">
+            <span class="section-num">(03)</span>
+            Services
+          </div>
+          <h2>What we do</h2>
+        </div>
+        <a href="#contact" class="editorial-cta">
+          Get a custom quote
+          <span class="arrow">→</span>
+        </a>
+      </div>
+
+      <ul class="services-list">
+        <li class="service-item">
+          <span class="service-num">01</span>
+          <span class="service-name">Strategic Marketing</span>
+          <span class="service-tag">Strategy &amp; Positioning</span>
+          <span class="service-arrow">→</span>
+        </li>
+        <li class="service-item">
+          <span class="service-num">02</span>
+          <span class="service-name">Social Media Management</span>
+          <span class="service-tag">Content &amp; Community</span>
+          <span class="service-arrow">→</span>
+        </li>
+        <li class="service-item">
+          <span class="service-num">03</span>
+          <span class="service-name">Video Production</span>
+          <span class="service-tag">Story &amp; Capture</span>
+          <span class="service-arrow">→</span>
+        </li>
+        <li class="service-item">
+          <span class="service-num">04</span>
+          <span class="service-name">Website Development</span>
+          <span class="service-tag">Build &amp; Launch</span>
+          <span class="service-arrow">→</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ====== WHY CHOOSE US (03) ====== -->
+    <section class="pillars reveal" id="why">
+      <div class="pillars-head">
+        <div class="section-tag">
+          <span class="section-num">(04)</span>
+          Why choose us
+        </div>
+        <h2>Why business owners choose to <span class="it">work with Jubilee</span></h2>
+      </div>
+
+      <div class="pillars-grid">
+        <article class="pillar">
+          <span class="pillar-num">01</span>
+          <div class="pillar-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v20M2 12h20"/></svg>
+          </div>
+          <h3>We believe in what you're building</h3>
+          <p>We work with businesses we believe in. When we say yes, we throw ourselves into it. We have as much riding on your brand showing up well as you do.</p>
+        </article>
+
+        <article class="pillar">
+          <span class="pillar-num">02</span>
+          <div class="pillar-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          </div>
+          <h3>Founder-led, every project</h3>
+          <p>Every project is handled personally by our small team — start to finish. No handoffs. No diluted vision. The intention stays the same from first call to final delivery.</p>
+        </article>
+
+        <article class="pillar">
+          <span class="pillar-num">03</span>
+          <div class="pillar-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18M12 3v18M5 5l14 14M19 5L5 19"/></svg>
+          </div>
+          <h3>Strategy, content, and build under one roof</h3>
+          <p>Most studios make you piece together a marketer, a videographer, a developer, and a social manager. We're full-service so the strategy, the story, and the build all speak the same language.</p>
+        </article>
+
+        <article class="pillar">
+          <span class="pillar-num">04</span>
+          <div class="pillar-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          </div>
+          <h3>Cleveland roots, anywhere reach</h3>
+          <p>We're proud to be based in Cleveland, OH, and we work with businesses across the country. Local enough to meet for coffee, equipped enough to ship for clients we've never met in person.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====== TEAM (05) ====== -->
+    <section class="team reveal" id="team">
+      <div class="section-tag">
+        <span class="section-num">(05)</span>
+        Meet the team
+      </div>
+      <h2 class="team-headline">
+        The people <span class="it">behind Jubilee.</span>
+      </h2>
+
+      <div class="team-grid">
+        <article class="team-member">
+          <div class="team-photo">
+            <!-- To use a real photo, replace the line below with: <img src="kameron-rudd.jpg" alt="Kameron Rudd" /> -->
+            <span class="team-initials">KR</span>
+          </div>
+          <div class="team-role">Co-Founder &amp; Creative Director</div>
+          <h3 class="team-name">Kameron Rudd</h3>
+          <p class="team-bio">
+            Kameron founded Jubilee with the conviction that great marketing comes from genuinely caring about the businesses you serve. He leads creative direction across every project — from strategy to design to final delivery — and works directly with each client to make sure the work has a clear point of view.
+          </p>
+          <p class="team-bio">
+            Born and based in Cleveland, OH.
+          </p>
+        </article>
+
+        <article class="team-member">
+          <div class="team-photo">
+            <!-- To use a real photo, replace the line below with: <img src="hallee-rudd.jpg" alt="Hallee Rudd" /> -->
+            <span class="team-initials">HR</span>
+          </div>
+          <div class="team-role">Co-Founder</div>
+          <h3 class="team-name">Hallee Rudd</h3>
+          <p class="team-bio">
+            Hallee co-founded Jubilee alongside her husband, Kameron. She brings a sharp eye for storytelling and an instinct for the small details that make a brand feel like it belongs to someone real — not a stock template.
+          </p>
+          <p class="team-bio">
+            She believes the best work comes from joy, conviction, and a refusal to settle for generic.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====== MISSION (04) ====== -->
+    <section class="mission reveal">
+      <div class="section-grid mission-grid">
+        <div class="mission-tag">
+          <span class="section-num">(06)</span>
+          Our why
+        </div>
+        <div>
+          <p class="verse">
+            "Make a joyful noise unto the Lord, all ye lands. Serve the Lord with gladness: come before his presence with singing."
+            <span class="verse-cite">— Psalm 100:1–2</span>
+          </p>
+          <div class="mission-body">
+            <p>Jubilee is built on this verse. The work we do is creative, strategic, and commercial — but the spirit behind it is one of joy. We believe businesses built with conviction are worth helping. And we believe the people behind them deserve a creative partner who actually cares.</p>
+            <p>If that sounds like the kind of partner you've been looking for, we'd love to hear what you're building.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== CONTACT ====== -->
+    <section class="contact" id="contact">
+      <p class="contact-eyebrow">Let's build something</p>
+      <h2 class="contact-headline">
+        We'd love to hear <span class="it">what you're creating.</span>
+      </h2>
+      <a href="mailto:jubileedigitalstudio.co@gmail.com" class="contact-cta">
+        Start your project
+        <span class="arrow">→</span>
+      </a>
+
+      <div class="contact-meta">
+        <div class="contact-meta-item">
+          <span class="label">Studio</span>
+          <span class="value">Cleveland, OH</span>
+        </div>
+        <div class="contact-meta-item">
+          <span class="label">Local time</span>
+          <span class="value mono" id="clock">--:--:--</span>
+        </div>
+        <div class="contact-meta-item">
+          <span class="label">Email</span>
+          <span class="value">jubileedigitalstudio.co<br>@gmail.com</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">Jubilee<span class="dot">.</span></div>
+          <p class="footer-tagline">A digital marketing &amp; creative studio helping businesses create and grow. Cleveland, OH &amp; beyond.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Studio</h4>
+          <ul>
+            <li><a href="#about">About <span class="arrow">→</span></a></li>
+            <li><a href="#services">Services <span class="arrow">→</span></a></li>
+            <li><a href="#why">Why Us <span class="arrow">→</span></a></li>
+            <li><a href="#team">Team <span class="arrow">→</span></a></li>
+            <li><a href="#contact">Contact <span class="arrow">→</span></a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="https://www.instagram.com/jubileedigitalstudio/" target="_blank" rel="noopener">Instagram <span class="arrow">→</span></a></li>
+            <li><a href="https://linktr.ee/jubileedigitalstudio" target="_blank" rel="noopener">Linktree <span class="arrow">→</span></a></li>
+            <li><a href="mailto:jubileedigitalstudio.co@gmail.com">Email <span class="arrow">→</span></a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="mailto:jubileedigitalstudio.co@gmail.com">jubileedigitalstudio.co@gmail.com <span class="arrow">→</span></a></li>
+            <li><a href="#contact">Start a project <span class="arrow">→</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>©<span id="year">2026</span> Jubilee Digital Studio. All rights reserved.</span>
+        <div class="links">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Live Cleveland clock
+    function updateClock() {
+      const now = new Date();
+      const time = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/New_York',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      }).format(now);
+      const el = document.getElementById('clock');
+      if (el) el.textContent = time + ' EST';
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
